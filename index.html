@@ -29,6 +29,11 @@
     --on-dark:#eef7f5;
     --shadow:0 24px 60px rgba(13,43,58,.14);
     --radius:20px;
+    --bubble-fill:rgba(14,165,143,.10);
+    --bubble-rim:rgba(11,122,110,.28);
+    --bubble-shine:rgba(255,255,255,.75);
+    --bubble-amber-fill:rgba(232,163,23,.10);
+    --bubble-amber-rim:rgba(201,138,10,.30);
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -48,6 +53,11 @@
       --navy:#0a1f2c;
       --on-dark:#eef7f5;
       --shadow:0 24px 60px rgba(0,0,0,.45);
+      --bubble-fill:rgba(45,212,191,.08);
+      --bubble-rim:rgba(94,234,212,.26);
+      --bubble-shine:rgba(255,255,255,.55);
+      --bubble-amber-fill:rgba(251,191,36,.07);
+      --bubble-amber-rim:rgba(251,191,36,.26);
     }
   }
   *{box-sizing:border-box}
@@ -70,6 +80,41 @@
   }
   a{color:inherit}
   button{font:inherit;cursor:pointer}
+
+  /* ---------- Floating bubbles (decorative background) ---------- */
+  .bubbles{
+    position:fixed;inset:0;z-index:0;overflow:hidden;
+    pointer-events:none;user-select:none;
+  }
+  .bubbles i{
+    position:absolute;bottom:-140px;border-radius:50%;
+    background:
+      radial-gradient(circle at 32% 28%, var(--bubble-shine) 0 8%, transparent 26%),
+      radial-gradient(circle at 50% 55%, transparent 52%, var(--bubble-fill) 100%);
+    border:1.5px solid var(--bubble-rim);
+    opacity:0;will-change:transform,opacity;
+    animation:bubble-rise linear infinite;
+  }
+  .bubbles i.amber{
+    background:
+      radial-gradient(circle at 32% 28%, var(--bubble-shine) 0 8%, transparent 26%),
+      radial-gradient(circle at 50% 55%, transparent 52%, var(--bubble-amber-fill) 100%);
+    border-color:var(--bubble-amber-rim);
+  }
+  @keyframes bubble-rise{
+    0%{transform:translate3d(0,0,0) scale(1);opacity:0}
+    8%{opacity:var(--bubble-opacity,.8)}
+    25%{transform:translate3d(16px,-30vh,0) scale(1.02)}
+    50%{transform:translate3d(-14px,-58vh,0) scale(.98)}
+    75%{transform:translate3d(12px,-86vh,0) scale(1.03);opacity:var(--bubble-opacity,.8)}
+    100%{transform:translate3d(-8px,-118vh,0) scale(1);opacity:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .bubbles{display:none}
+  }
+  /* Keep page content above the bubble layer */
+  .nav{position:sticky}
+  main,footer{position:relative;z-index:1}
   ::selection{background:var(--teal);color:#fff}
   .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
   @media (max-width:560px){.wrap{width:calc(100% - 32px)}}
@@ -574,11 +619,11 @@
             <span class="v">+91 90258 85509</span>
             <span class="hint">Tap to call</span>
           </a>
-          <div class="contact-row">
+          <a class="contact-row" href="https://www.linkedin.com/in/praveen-senthil-0730792bb" target="_blank" rel="noopener noreferrer">
             <span class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</span>
-            <span class="v">praveen-s-senthil</span>
-            <span class="hint">Search this handle on LinkedIn</span>
-          </div>
+            <span class="v">linkedin.com/in/praveen-senthil-0730792bb</span>
+            <span class="hint">Tap to connect</span>
+          </a>
         </div>
       </div>
     </div>
